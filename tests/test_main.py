@@ -30,3 +30,6 @@ def test_metrics_exposed():
     r = client.get("/metrics")
     assert r.status_code == 200
     assert "http_requests_total" in r.text
+
+def test_falla_intencional():
+    assert 1 == 2
