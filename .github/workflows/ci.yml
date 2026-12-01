@@ -16,7 +16,7 @@ jobs:
         with: {python-version: "3.12"}
       - run: pip install -r requirements-dev.txt
       - name: Pruebas + cobertura (minimo 70%)
-        run: pytest --cov=app --cov-report=xml --cov-report=term --cov-fail-under=70
+        run: python -m pytest --cov=app --cov-report=xml --cov-report=term --cov-fail-under=70
       - uses: actions/upload-artifact@v4
         with: {name: coverage, path: coverage.xml}
 
@@ -40,7 +40,7 @@ jobs:
     steps:
       - uses: actions/checkout@v4
       - name: Trivy - dependencias y secretos (falla con HIGH/CRITICAL)
-        uses: aquasecurity/trivy-action@0.28.0
+        uses: aquasecurity/trivy-action@master
         with:
           scan-type: fs
           scanners: vuln,secret
@@ -74,7 +74,7 @@ jobs:
       - name: Build imagen
         run: docker build -t microservicio:1.0.0 .
       - name: Trivy - imagen (falla con CRITICAL)
-        uses: aquasecurity/trivy-action@0.28.0
+        uses: aquasecurity/trivy-action@master
         with:
           image-ref: microservicio:1.0.0
           severity: CRITICAL
