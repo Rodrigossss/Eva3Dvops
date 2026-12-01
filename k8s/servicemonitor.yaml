@@ -1,0 +1,14 @@
+# Requiere kube-prometheus-stack (CRD ServiceMonitor). Se aplica solo en el cluster local.
+apiVersion: monitoring.coreos.com/v1
+kind: ServiceMonitor
+metadata:
+  name: microservicio
+  namespace: default
+  labels: {release: monitoring}
+spec:
+  selector:
+    matchLabels: {app: microservicio}
+  endpoints:
+    - port: http
+      path: /metrics
+      interval: 15s

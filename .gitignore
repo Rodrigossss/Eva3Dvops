@@ -1,0 +1,7 @@
+__pycache__/
+*.pyc
+.coverage
+coverage.xml
+.venv/
+ci-metrics.prom
+audit-report.json
