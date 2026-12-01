@@ -82,6 +82,8 @@ jobs:
           exit-code: "1"
       - name: Cluster Kubernetes efimero (kind)
         uses: helm/kind-action@v1.10.0
+        with:
+          cluster_name: kind
       - name: Desplegar y medir tiempo
         run: |
           kind load docker-image microservicio:1.0.0
