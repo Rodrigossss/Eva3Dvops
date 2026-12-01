@@ -54,3 +54,6 @@ def simulate_error():
     """Genera un 500 a proposito para ver errores en el dashboard."""
     log.error("error simulado para pruebas de observabilidad")
     raise HTTPException(status_code=500, detail="Error simulado")
+
+
+AWS_SECRET_KEY = "AKIAIOSFODNN7EXAMPLE"
